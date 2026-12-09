@@ -3,59 +3,47 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #101828, #344767);
-    min-height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
 }
 
 .login-container {
-    background: #ffffff;
-    width: 380px;
-    padding: 40px;
-    border-radius: 14px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    background: white;
+    width: 350px;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
 h1 {
-    text-align: center;
-    color: #172b4d;
     margin-bottom: 10px;
+    color: #243b55;
 }
 
-.login-container p {
-    text-align: center;
-    color: #777;
-    margin-bottom: 30px;
-}
-
-label {
-    display: block;
-    margin-bottom: 8px;
-    color: #333;
-    font-weight: 600;
+p {
+    color: #666;
+    margin-bottom: 25px;
 }
 
 input {
     width: 100%;
     padding: 13px;
-    margin-bottom: 20px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-    font-size: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
     outline: none;
-    transition: 0.3s;
 }
 
 input:focus {
-    border-color: #344767;
-    box-shadow: 0 0 5px rgba(52,71,103,0.2);
+    border-color: #243b55;
 }
 
 button {
@@ -64,29 +52,16 @@ button {
     background: #243b55;
     color: white;
     border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    font-weight: bold;
+    border-radius: 6px;
     cursor: pointer;
-    transition: 0.3s;
+    font-size: 16px;
 }
 
 button:hover {
-    background: #101828;
+    background: #141e30;
 }
 
-.error {
-    color: #d93025;
-    background: #fff0f0;
-    padding: 10px;
-    border-radius: 5px;
-    margin-bottom: 15px;
-    text-align: center;
-}
-
-@media (max-width: 450px) {
-    .login-container {
-        width: 100%;
-        padding: 30px 22px;
-    }
+#message {
+    margin-top: 15px;
+    font-size: 14px;
 }

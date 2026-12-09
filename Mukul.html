@@ -2,11 +2,20 @@
 <head>
     <title>My Cloud Resume</title>
     <link rel="stylesheet" href="Mukul.css">
+
+
+<script>
+    if (sessionStorage.getItem("loggedIn") !== "true") {
+        window.location.replace("login.html");
+    }
+</script>
+
+
 </head>
 <body>
 
     <header>
-        <!------<h1>MUKUL HAZRA</h1>--->
+        <h1>MUKUL HAZRA</h1>
         <p>BCA Student | Aspiring Software Developer</p>
         <p>Kolkata, West Bengal, India</p>
         <a href="Mukul_resume.pdf" download>Download Resume</a>

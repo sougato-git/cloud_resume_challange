@@ -1,18 +1,28 @@
 
-function validateLogin() {
+document.getElementById("loginForm").addEventListener("submit", function(event) {
 
-    let email = document.getElementById("email").value.trim();
+    event.preventDefault();
+
+    let username = document.getElementById("username").value;
     let password = document.getElementById("password").value;
+    let message = document.getElementById("message");
 
-    if (email === "" || password.trim() === "") {
-        alert("Please enter your email and password.");
-        return false;
+    // Demo login credentials
+
+    if (username === "user" && password === "12345") {
+
+        sessionStorage.setItem("loggedIn", "true");
+
+        message.style.color = "green";
+        message.innerHTML = "Login Successful!";
+
+        window.location.href = "Mukul.html";
+
+    } else {
+
+        message.style.color = "red";
+        message.innerHTML = "Invalid Username or Password!";
+
     }
 
-    if (password.length < 6) {
-        alert("Password must contain at least 6 characters.");
-        return false;
-    }
-
-    return true;
-}
+});
