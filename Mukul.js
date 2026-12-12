@@ -109,3 +109,32 @@ async function updateVisitorCounter(pageKey) {
 
 
 updateVisitorCounter("mukul");
+
+
+
+document.getElementById("loginForm").addEventListener("submit", async function (e) {
+    e.preventDefault(); // Stops the browser from refreshing login.html on submit
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const messageEl = document.getElementById("message");
+
+    // Option A: Using the /api/login Flask route from earlier
+    try {
+        const res = await fetch("http://127.0.0.1:5000/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+            sessionStorage.setItem("loggedIn", "true");
+            window.location.replace("Mukul.html");
+        } else {
+            messageEl.textContent = data.message || "Invalid credentials";
+        }
+    } catch (err) {
+        messageEl.textContent = "Could not reach login server";
+    }
+});
