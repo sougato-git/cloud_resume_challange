@@ -26,3 +26,20 @@ document.getElementById("loginForm").addEventListener("submit", function(event) 
     }
 
 });
+
+
+
+
+const API_URL = "https://2b4vwplq88.execute-api.eu-north-1.amazonaws.com/";
+
+fetch(API_URL)
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("visitor-count").innerText =
+            data.visitor_count;
+    })
+    .catch(error => {
+        console.log("Error:", error);
+        document.getElementById("visitor-count").innerText =
+            "Unable to load";
+    });
